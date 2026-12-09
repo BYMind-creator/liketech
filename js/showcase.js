@@ -14,7 +14,8 @@
   /* ───────────────────────── 1. CardSwap（網頁開發） ───────────────────────── */
   D.web = function (root) {
     const MOCKS = [
-      { title: '敏實科技大學', tag: '大學官網 · AI 虛擬導覽員', html: '<img class="mk-shot" src="assets/img/web/web-minth.jpg" alt="敏實科技大學 網站首頁" draggable="false">' },
+      // HIDE-WEB:minth（暫時隱藏，要打開就刪掉這行開頭的 //）
+      // { title: '敏實科技大學', tag: '大學官網 · AI 虛擬導覽員', html: '<img class="mk-shot" src="assets/img/web/web-minth.jpg" alt="敏實科技大學 網站首頁" draggable="false">' },
       { title: '勞飢法', tag: '午餐集單平台', html: '<img class="mk-shot" src="assets/img/web/web-lunch.jpg" alt="勞飢法 網站首頁" draggable="false">' },
       { title: '龍騰報名系統', tag: '競賽報名後台', html: '<img class="mk-shot" src="assets/img/web/web-lungteng.jpg" alt="龍騰報名系統 後台入圍名單" draggable="false">' },
       { title: '耘富科技', tag: '半導體設備企業官網', html: '<img class="mk-shot" src="assets/img/web/web-advanflo.jpg" alt="耘富科技 網站首頁" draggable="false">' },
@@ -514,9 +515,13 @@
     cov += '</div><div class="gs-leg"><span class="d">早班</span><span class="e">中班</span><span class="n">晚班</span></div></div>';
     return '<div class="ga-sched">' + cal + cov + '</div>';
   })();
+  // HIDE-AVATAR：客服 Agent 卡片的虛擬人物，暫時隱藏；要打開改成 true
+  const SHOW_AGENT_AVATAR = false;
+  // HIDE-SCHOOL:minth：AI 顧問卡片合作學校的「敏實科大」，暫時隱藏；要打開改成 true
+  const SHOW_MINTH_SCHOOL = false;
   const AI_ITEMS = [
     { t: 'AI 顧問', tag: 'Consult', bg: ['#3a2410', '#f39b4a'], d: '到校與企業開設 AI 導入工作坊與教師研習，從工具實作到教學應用一起陪跑。',
-      out: ['逢甲大學', '敏實科大', '中信科大', '花崗中學'], art: '<div class="ga-photo"><img src="assets/img/consult/consult-1.jpg" alt="AI 導入工作坊" draggable="false"><img src="assets/img/consult/consult-2.jpg" alt="" draggable="false"></div><div class="ga-schools"><b>合作學校</b><span>逢甲大學</span><span>敏實科大</span><span>中信科大</span><span>花崗中學</span></div>' },
+      out: ['逢甲大學'].concat(SHOW_MINTH_SCHOOL ? ['敏實科大'] : [], ['中信科大', '花崗中學']), art: '<div class="ga-photo"><img src="assets/img/consult/consult-1.jpg" alt="AI 導入工作坊" draggable="false"><img src="assets/img/consult/consult-2.jpg" alt="" draggable="false"></div><div class="ga-schools"><b>合作學校</b><span>逢甲大學</span>' + (SHOW_MINTH_SCHOOL ? '<span>敏實科大</span>' : '') + '<span>中信科大</span><span>花崗中學</span></div>' },
     { t: '知識庫問答', tag: 'RAG', bg: ['#2a1a6e', '#6B3CFF'], d: '員工直接用自然語言問規章與 SOP，答案附上出處頁碼，資料外的不回答。',
       out: ['人資詢問量下降', '新人到職自學'], art: '<div class="ga-chat"><p class="q">請假超過 3 天要誰簽核？</p><p class="a">需部門主管與人資共同簽核。<i>來源：人事規章 p.4</i></p></div>' },
     { t: '文件 OCR 自動填表', tag: 'OCR', bg: ['#0f2f4f', '#4dacff'], d: '掃描發票、報價單與申請書，自動辨識欄位並填入系統，人只需要確認。',
@@ -524,7 +529,7 @@
     { t: '會議紀錄摘要', tag: 'Speech', bg: ['#3b1d4a', '#c86bff'], d: '錄音上傳後自動轉文字，整理出決議、待辦與負責人。',
       out: ['會後 5 分鐘出紀錄', '待辦自動指派'], art: '<div class="ga-wave">' + Array.from({ length: 28 }, (_, i) => '<i style="--h:' + (0.25 + Math.abs(Math.sin(i * 1.7)) * 0.75).toFixed(2) + '"></i>').join('') + '</div><ul class="ga-list"><li><b>決議</b>Q1 上線 App</li><li><b>待辦</b>小林 · 規格書</li></ul>' },
     { t: '客服 Agent', tag: 'Agent', bg: ['#0d3b33', '#2fd4a3'], d: '串接 LINE 與官網，回答常見問題、查訂單，必要時轉真人。',
-      out: ['24 小時回覆', '真人只處理例外'], art: '<div class="ga-agent"><img class="ag-av" src="assets/img/ai/agent-cs.webp" alt="AI 客服虛擬人物" draggable="false"><div class="ga-chat"><p class="u">我的訂單到哪了？</p><p class="a">訂單 #8821 已出貨，預計明天送達。</p><p class="u">好，謝謝</p></div></div>' },
+      out: ['24 小時回覆', '真人只處理例外'], art: '<div class="ga-agent">' + (SHOW_AGENT_AVATAR ? '<img class="ag-av" src="assets/img/ai/agent-cs.webp" alt="AI 客服虛擬人物" draggable="false">' : '') + '<div class="ga-chat"><p class="u">我的訂單到哪了？</p><p class="a">訂單 #8821 已出貨，預計明天送達。</p><p class="u">好，謝謝</p></div></div>' },
     { t: '報價助理', tag: 'LLM', bg: ['#3f2a0c', '#ffb347'], d: '業務輸入需求，AI 依歷史報價與工時表產出初版報價單。',
       out: ['報價從半天到半小時', '價格邏輯一致'], art: '<div class="ga-table"><p><span>前端開發</span><b>12 人日</b></p><p><span>後台系統</span><b>18 人日</b></p><p><span>測試部署</span><b>6 人日</b></p><p class="tot"><span>合計</span><b>36 人日</b></p></div>' },
     { t: '影像瑕疵檢測', tag: 'Vision', bg: ['#1a2333', '#7d8cff'], d: '產線相機即時判斷刮痕、凹陷與異物，自動剔除並記錄。',
